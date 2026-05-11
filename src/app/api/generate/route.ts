@@ -1,14 +1,14 @@
 import { NextResponse } from 'next/server';
 import OpenAI from 'openai';
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-
-export const maxDuration = 60; 
+export const maxDuration = 60;
 
 export async function POST(request: Request) {
   try {
+    const openai = new OpenAI({
+      apiKey: process.env.OPENAI_API_KEY || 'dummy_key_to_prevent_build_error',
+    });
+
     const { image1 } = await request.json();
 
     if (!image1) {
