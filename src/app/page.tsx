@@ -231,8 +231,8 @@ export default function Home() {
       const recolored = await processRecolor(colors);
       setResults(recolored);
 
-    } catch (err: any) {
-      setError(err.message || 'Error desconocido.');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Error desconocido.');
     } finally {
       setIsGenerating(false);
     }
